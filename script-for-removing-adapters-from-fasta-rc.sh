@@ -29,7 +29,7 @@ output_file2="${input_file%.fasta}_trimmed_rc.fasta"
 awk -v pattern="CTCTTCCGATCT" '
     /^>/ {
         if (header) {
-            if (index(sequence, pattern) <= 300) {
+            if (index(sequence, pattern) > 0 && index(sequence, pattern) <= 300) {
                 sequence = substr(sequence, index(sequence, pattern) + 12)
                 if (length(sequence) > 450) {
                     sequence = substr(sequence, 451)
@@ -46,7 +46,7 @@ awk -v pattern="CTCTTCCGATCT" '
     }
     END {
         if (header) {
-            if (index(sequence, pattern) <= 300) {
+            if (index(sequence, pattern) > 0 && index(sequence, pattern) <= 300) {
                 sequence = substr(sequence, index(sequence, pattern) + 12)
                 if (length(sequence) > 450) {
                     sequence = substr(sequence, 451)
